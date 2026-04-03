@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<h1>{{ product.name }}</h1>
+{% if product.stock > 0 %}
+  <div style="display:inline-block;padding:6px 10px;border-radius:8px;">
+    В наличии: {{ product.stock }}
+  </div>
+{% else %}
+  <div style="display:inline-block;padding:6px 10px;border-radius:8px;">
+    Нет в наличии
+  </div>
+{% endif %}
+
+<p>{{ product.description }}</p>
+
+<p>
+  {% if product.old_price and product.old_price > product.price %}
+    <span style="text-decoration:line-through; opacity:0.7;">
+      {{ product.old_price }} тг
+    </span>
+    <span style="font-weight:700; font-size:18px;">
+      {{ product.price }} тг
+    </span>
+  {% else %}
+    <span style="font-weight:700; font-size:18px;">
+      {{ product.price }} тг
+    </span>
+  {% endif %}
+</p>
+
+{% if product.stock > 0 %}
+  <p><a href="{% url 'catalog:cart_add' product.id %}">Добавить в корзину</a></p>
+{% else %}
+  <p>Добавление недоступно: товара нет на складе.</p>
+{% endif %}
+
+<h3>Фото</h3>
+
+{% if product.images.exists %}
+  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    {% for img in product.images.all %}
+      {% if img.image %}
+        <a href="{{ img.image.url }}" target="_blank">
+          <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:product.name }}"
+               style="width:140px;height:140px;object-fit:cover;border-radius:10px;">
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% else %}
+  <p>Фото пока нет.</p>
+{% endif %}
+
+<p><a href="{% url 'catalog:product_list_by_category' product.category.slug %}">← Назад в категорию</a></p>
+{% endblock %}

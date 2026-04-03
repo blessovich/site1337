@@ -1,0 +1,40 @@
+﻿{% extends "base.html" %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<h1>Корзина</h1>
+
+{% if items %}
+  <table border="1" cellpadding="6" cellspacing="0">
+    <tr>
+      <th>Товар</th>
+      <th>Цена</th>
+      <th>Количество</th>
+      <th>Сумма</th>
+      <th>Действия</th>
+    </tr>
+    {% for item in items %}
+      <tr>
+        <td>
+          <a href="{% url 'catalog:product_detail' item.product.slug %}">{{ item.product.name }}</a>
+        </td>
+        <td>{{ item.product.price }} тг</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.line_total }} тг</td>
+        <td>
+          <a href="{% url 'catalog:cart_increase' item.product.id %}">+1</a>
+          <a href="{% url 'catalog:cart_decrease' item.product.id %}">-1</a>
+          <a href="{% url 'catalog:cart_remove' item.product.id %}">Удалить</a>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  <p>Количество позиций: {{ distinct }}</p>
+  <p>Количество товаров: {{ total_qty }}</p>
+  <p><strong>Итоговая сумма: {{ total_sum }} тг</strong></p>
+
+  <p><a href="{% url 'orders:checkout' %}">Перейти к оформлению</a></p>
+{% else %}
+  <p>Корзина пустая.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Оформление заказа{% endblock %}
+{% block content %}
+<h1>Оформление заказа</h1>
+
+<h3>Ваш заказ</h3>
+<ul>
+  {% for item in summary.items %}
+    <li>
+      {{ item.product.name }} — {{ item.quantity }} шт. на сумму {{ item.line_total }} тг
+    </li>
+  {% endfor %}
+</ul>
+<p><strong>Итого: {{ summary.total_sum }} тг</strong></p>
+
+<h3>Данные получателя</h3>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Подтвердить заказ</button>
+</form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Мои заказы{% endblock %}
+{% block content %}
+<h1>Мои заказы</h1>
+
+{% if orders %}
+  <table border="1" cellpadding="6" cellspacing="0">
+    <tr>
+      <th>Номер</th>
+      <th>Дата</th>
+      <th>Статус</th>
+      <th>Сумма</th>
+    </tr>
+    {% for order in orders %}
+      <tr>
+        <td>#{{ order.id }}</td>
+        <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+        <td>{{ order.get_status_display }}</td>
+        <td>{{ order.total_sum }} тг</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p>Пока нет заказов.</p>
+{% endif %}
+{% endblock %}
